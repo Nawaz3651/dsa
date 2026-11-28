@@ -20,17 +20,31 @@ public:
         
     }
 
-    vector<string> removeAnagrams(vector<string>& words) {
-      int i  = 0;
-      while(i<words.size()-1){
-        if(isAnagram(words[i],words[i+1])){
-            int pos = i+1;
-            words.erase(words.begin() + pos);
+    // vector<string> removeAnagrams(vector<string>& words) {
+    //   int i  = 0;
+    //   while(i<words.size()-1){
+    //     if(isAnagram(words[i],words[i+1])){
+    //         int pos = i+1;
+    //         words.erase(words.begin() + pos);
+    //     }
+    //     else{
+    //         i++;
+    //     }
+    //   }
+    //   return words;
+    // }
+     vector<string> removeAnagrams(vector<string>& words) {
+        int j = 0;
+
+        for(int i = 1; i < words.size(); i++) {
+            if(!isAnagram(words[j], words[i])) {
+                j++;
+                words[j] = words[i];
+            }
         }
-        else{
-            i++;
-        }
-      }
-      return words;
+
+        words.resize(j + 1);
+
+        return words;
     }
 };
