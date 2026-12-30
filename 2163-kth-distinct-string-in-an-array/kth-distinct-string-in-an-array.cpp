@@ -5,21 +5,14 @@ public:
         for(string s:arr){
             freq[s]++;
         }
-        int i =0;
-        int count=0;
-        while(i<arr.size() && count!=k){
-            if(freq[arr[i]]>1){
-                i++;
-            }
-            else{
-                i++;
-                count++;
-
-            }
-            if(count==k){
-                return arr[i-1];
-            }
+       for(string s:arr){
+        if(freq[s]==1){
+            k-=1;
         }
+        if(k==0){
+            return s;
+        }
+       }
         return "";
     }
 };
