@@ -6,12 +6,12 @@ public:
             mp[x]++;
         }
         int n = nums.size()/2;
-        int ans = 0;
+    
         for(int i:nums){
             if(mp[i]>n){
-                ans = i;
+                return i;
             }
         }
-        return ans;
+        return 0;
     }
 };
